@@ -6,7 +6,7 @@
 #!icon=https://sub.vyxh.top/meta-icon.png
 
 [Proxy Group]
-HK = fallback,url=http://www.gstatic.com/generate_204,interval=600,timeout=5,select=0,policy-regex-filter=(🇭🇰|香港|HK|Hong Kong|HKG)
+HK = fallback,url=http://www.gstatic.com/generate_204,interval=600,timeout=5,select=0,policy-regex-filter=^(?=.*(🇭🇰|香港|HK|Hong Kong|HKG))((?!(剩余|到期|官网|订阅|试用|限速|流量包)).)*$
 
 [Rule]
 # 规则共 133 条（域名规则 110 条 + IP 段 23 条）：原 Muse.plugin 126 条一一对应，另经 2026-12-18 核查补入 7 条 Muse / Meta AI 相关域名（见第六、十节注释）。

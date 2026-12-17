@@ -39,6 +39,11 @@ raw 直链打不开时可用 jsDelivr 镜像，把直链换成
 RULE-SET,https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/Muse.list,PROXY
 ```
 
+## 姐姐专用配置 sister.conf
+
+基于 Johnshall 的 lazy_group.conf 定制：自带地区策略组，Meta/Muse 全家桶固定走香港节点组（容差 300ms），含广告过滤；各服务规则集远程自动更新。在 Shadowrocket「配置」页右上角 + 粘贴直链导入并选中即可，不需要再装模块：
+`https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/sister.conf`
+
 ## 说明
 
 - 关键词兜底（facebook / instagram / whatsapp / oculus）和 IP 段两组范围较宽，误伤时可整组删除。IP 段为 AS32934 主要聚合段、非全量，以域名规则为主。

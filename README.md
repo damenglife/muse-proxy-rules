@@ -12,7 +12,7 @@ Meta 全家桶分流规则：Facebook、Instagram、Messenger、WhatsApp、Threa
 | 文件 | 客户端 | 策略 |
 |---|---|---|
 | `Muse.sgmodule` | Shadowrocket（也兼容 Surge） | `PROXY` 写死，为 Shadowrocket 内置策略（当前选中的节点） |
-| `Muse-HK.sgmodule` | Shadowrocket | 固定走模块自带的 `HK` 策略组（按节点名正则自动挑香港节点，fallback 固定首选、挂了才切，无需预先建分组）；切其他节点不影响 Meta 流量。不要与 PROXY 版同时启用 |
+| `Muse-HK.sgmodule` | Shadowrocket | 固定走模块自带的 `HK` 策略组（按节点名正则自动挑香港节点，url-test 测速选优但容差 300ms 不轻易切换（兼顾速度与出口稳定），无需预先建分组）；切其他节点不影响 Meta 流量。不要与 PROXY 版同时启用 |
 | `Muse.plugin` | Loon / Egern | 安装后在插件页把 `PROXY` 选为自己的策略组 |
 | `Muse.list` | Shadowrocket 等支持 RULE-SET 的客户端 | 引用时自己指定策略，可填策略组名 |
 

@@ -12,6 +12,7 @@ Meta 全家桶分流规则：Facebook、Instagram、Messenger、WhatsApp、Threa
 | 文件 | 客户端 | 策略 |
 |---|---|---|
 | `Muse.sgmodule` | Shadowrocket（也兼容 Surge） | `PROXY` 写死，为 Shadowrocket 内置策略（当前选中的节点） |
+| `Muse-HK.sgmodule` | Shadowrocket | 固定走名为 `HK` 的策略组（配置/订阅里须已有同名组）；切其他节点不影响 Meta 流量。不要与 PROXY 版同时启用 |
 | `Muse.plugin` | Loon / Egern | 安装后在插件页把 `PROXY` 选为自己的策略组 |
 | `Muse.list` | Shadowrocket 等支持 RULE-SET 的客户端 | 引用时自己指定策略，可填策略组名 |
 
@@ -19,6 +20,7 @@ Meta 全家桶分流规则：Facebook、Instagram、Messenger、WhatsApp、Threa
 
 
 - Shadowrocket：[点此一键导入模块](shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fdamenglife%2Fmuse-proxy-rules%2Fmain%2FMuse.sgmodule)
+- Shadowrocket HK 版：[点此一键导入 HK 模块](shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fdamenglife%2Fmuse-proxy-rules%2Fmain%2FMuse-HK.sgmodule)
 - Loon：[点此一键导入插件](loon://import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fdamenglife%2Fmuse-proxy-rules%2Fmain%2FMuse.plugin)
 - Egern：[点此一键添加模块](egern:///modules/new?name=Muse%20%E5%85%A8%E5%AE%B6%E6%A1%B6&url=https%3A%2F%2Fraw.githubusercontent.com%2Fdamenglife%2Fmuse-proxy-rules%2Fmain%2FMuse.plugin)
 

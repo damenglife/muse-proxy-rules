@@ -1,0 +1,172 @@
+#!name=Muse 全家桶 HK
+#!desc=Meta 全家桶规则集（Shadowrocket HK 版）：Facebook、Instagram、Messenger、WhatsApp、Threads、Meta AI、Muse 等流量固定走名为 HK 的策略组，不受当前选中节点影响。前提：你的配置/订阅里必须已有名为 HK 的策略组（名字须完全一致）；没有 HK 组时请改用 Muse.sgmodule（走当前节点）。纯规则模块，无脚本、无 MITM，无需装证书。使用时全局路由需选「配置」，且不要与 Muse 全家桶（PROXY 版）同时启用。
+#!author=Muse
+#!homepage=https://github.com/xxzhil/loon
+#!date=2026-12-18
+#!icon=https://sub.vyxh.top/meta-icon.png
+
+[Rule]
+# 规则共 133 条（域名规则 110 条 + IP 段 23 条）：原 Muse.plugin 126 条一一对应，另经 2026-12-18 核查补入 7 条 Muse / Meta AI 相关域名（见第六、十节注释）。
+
+# ---------------- 一、Facebook 主站与短链 ----------------
+DOMAIN-SUFFIX,facebook.com,HK
+DOMAIN-SUFFIX,facebook.net,HK
+DOMAIN-SUFFIX,facebook.org,HK
+DOMAIN-SUFFIX,fb.com,HK
+DOMAIN-SUFFIX,fb.me,HK
+DOMAIN-SUFFIX,fb.watch,HK
+DOMAIN-SUFFIX,fb.gg,HK
+DOMAIN-SUFFIX,fburl.com,HK
+DOMAIN-SUFFIX,fbsbx.com,HK
+DOMAIN-SUFFIX,fbsbx.net,HK
+DOMAIN-SUFFIX,thefacebook.com,HK
+DOMAIN-SUFFIX,facebookbrand.com,HK
+DOMAIN-SUFFIX,facebookmail.com,HK
+DOMAIN-SUFFIX,fbworkmail.com,HK
+DOMAIN-SUFFIX,facebookpay.com,HK
+DOMAIN-SUFFIX,facebookportal.com,HK
+DOMAIN-SUFFIX,facebooklive.com,HK
+DOMAIN-SUFFIX,facebookgames.com,HK
+DOMAIN-SUFFIX,freebasics.com,HK
+DOMAIN-SUFFIX,internet.org,HK
+
+# ---------------- 二、Instagram ----------------
+DOMAIN-SUFFIX,instagram.com,HK
+DOMAIN-SUFFIX,cdninstagram.com,HK
+DOMAIN-SUFFIX,instagram.net,HK
+DOMAIN-SUFFIX,cdninstagram.net,HK
+DOMAIN-SUFFIX,ig.me,HK
+DOMAIN-SUFFIX,igcdn.com,HK
+DOMAIN-SUFFIX,igtv.com,HK
+DOMAIN-SUFFIX,instagram-brand.com,HK
+DOMAIN-SUFFIX,instagram-press.com,HK
+DOMAIN-SUFFIX,instagram-engineering.com,HK
+
+# ---------------- 三、Messenger ----------------
+DOMAIN-SUFFIX,messenger.com,HK
+DOMAIN-SUFFIX,fbmessenger.com,HK
+DOMAIN-SUFFIX,m.me,HK
+DOMAIN-SUFFIX,messengerdevelopers.com,HK
+
+# ---------------- 四、WhatsApp ----------------
+DOMAIN-SUFFIX,whatsapp.com,HK
+DOMAIN-SUFFIX,whatsapp.net,HK
+DOMAIN-SUFFIX,whatsapp.biz,HK
+DOMAIN-SUFFIX,wa.me,HK
+DOMAIN-SUFFIX,whatsapp.org,HK
+DOMAIN-SUFFIX,whatsapp.tv,HK
+DOMAIN-SUFFIX,whatsapp.info,HK
+DOMAIN-SUFFIX,whatsapp.cc,HK
+DOMAIN-SUFFIX,whatsappbrand.com,HK
+
+# ---------------- 五、Threads ----------------
+DOMAIN-SUFFIX,threads.net,HK
+DOMAIN-SUFFIX,threads.com,HK
+DOMAIN-SUFFIX,facebookthreads.net,HK
+
+# ---------------- 六、Meta AI / Muse / Llama ----------------
+DOMAIN-SUFFIX,meta.com,HK
+DOMAIN-SUFFIX,meta.ai,HK
+DOMAIN-SUFFIX,metaaivm.com,HK
+DOMAIN-SUFFIX,muse.ai,HK
+DOMAIN-SUFFIX,llama.com,HK
+DOMAIN-SUFFIX,metaaiusercontent.com,HK
+DOMAIN-SUFFIX,atmeta.com,HK
+# 以下 5 条为 2026-12-18 核查补入（原插件缺漏）：Muse 旧生产域、Hatch 内部服务域、Meta Vibes、Llama 权重下载域
+DOMAIN-SUFFIX,museai.com,HK
+DOMAIN-SUFFIX,ecto1.ai,HK
+DOMAIN-SUFFIX,hatch.club,HK
+DOMAIN-SUFFIX,vibes.ai,HK
+DOMAIN-SUFFIX,llamameta.net,HK
+
+# ---------------- 七、Oculus / Meta Quest ----------------
+DOMAIN-SUFFIX,oculus.com,HK
+DOMAIN-SUFFIX,oculuscdn.com,HK
+DOMAIN-SUFFIX,ocul.us,HK
+DOMAIN-SUFFIX,oculusvr.com,HK
+DOMAIN-SUFFIX,oculusrift.com,HK
+DOMAIN-SUFFIX,oculusconnect.com,HK
+DOMAIN-SUFFIX,oculusforbusiness.com,HK
+DOMAIN-SUFFIX,buyoculus.com,HK
+DOMAIN-SUFFIX,binoculus.com,HK
+DOMAIN-SUFFIX,oculus3d.com,HK
+DOMAIN-SUFFIX,oculusblog.com,HK
+
+# ---------------- 八、Workplace ----------------
+DOMAIN-SUFFIX,workplace.com,HK
+DOMAIN-SUFFIX,facebookwork.com,HK
+DOMAIN-SUFFIX,workplaceusecases.com,HK
+
+# ---------------- 九、开发者 / 广告 / 支付 ----------------
+DOMAIN,developers.facebook.com,HK
+DOMAIN-SUFFIX,facebookdevelopers.com,HK
+DOMAIN-SUFFIX,facebookads.com,HK
+DOMAIN-SUFFIX,facebookmarketingpartners.com,HK
+DOMAIN-SUFFIX,facebookblueprint.net,HK
+DOMAIN-SUFFIX,accountkit.com,HK
+DOMAIN-SUFFIX,crowdtangle.com,HK
+DOMAIN-SUFFIX,fbthirdpartypixel.net,HK
+DOMAIN-SUFFIX,fbthirdpartypixel.com,HK
+DOMAIN-SUFFIX,opengraphprotocol.com,HK
+DOMAIN-SUFFIX,opengraphprotocol.org,HK
+DOMAIN-SUFFIX,ogp.me,HK
+DOMAIN-SUFFIX,facebookconnect.com,HK
+
+# ---------------- 十、CDN 与基础设施 ----------------
+DOMAIN-SUFFIX,fbcdn.net,HK
+DOMAIN-SUFFIX,fbcdn.com,HK
+DOMAIN,fbcdn-a.akamaihd.net,HK
+DOMAIN-SUFFIX,fna.fbcdn.net,HK
+DOMAIN-SUFFIX,tfbnw.net,HK
+DOMAIN-SUFFIX,internalfb.com,HK
+DOMAIN-SUFFIX,mcrouter.net,HK
+# Meta AI 的 OHTTP 隐私中继（Fastly 边缘，只加精确主机名，不放宽到 fastly-edge.com）
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com,HK
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com,HK
+
+# ---------------- 十一、Meta 开源技术 ----------------
+DOMAIN-SUFFIX,reactjs.org,HK
+DOMAIN-SUFFIX,reactjs.com,HK
+DOMAIN-SUFFIX,react.com,HK
+DOMAIN-SUFFIX,rocksdb.org,HK
+DOMAIN-SUFFIX,hhvm.com,HK
+DOMAIN-SUFFIX,hacklang.org,HK
+DOMAIN-SUFFIX,flowtype.org,HK
+DOMAIN-SUFFIX,draftjs.org,HK
+DOMAIN-SUFFIX,fasttext.cc,HK
+DOMAIN-SUFFIX,botorch.org,HK
+DOMAIN-SUFFIX,buckbuild.com,HK
+DOMAIN-SUFFIX,recoiljs.org,HK
+
+# ---------------- 十二、关键词兜底（放最后） ----------------
+# 命中 Meta 未来新增域名及各区域变体；匹配范围较宽，如遇误伤可整组删除。
+DOMAIN-KEYWORD,facebook,HK
+DOMAIN-KEYWORD,instagram,HK
+DOMAIN-KEYWORD,whatsapp,HK
+DOMAIN-KEYWORD,oculus,HK
+
+# ---------------- 十三、IP 段补充（AS32934 主干聚合段） ----------------
+# IP 段变化频繁，仅作补充兜底，以域名规则为主；不需要时可整组删除。
+IP-CIDR,31.13.24.0/21,HK,no-resolve
+IP-CIDR,31.13.64.0/18,HK,no-resolve
+IP-CIDR,31.13.96.0/19,HK,no-resolve
+IP-CIDR,45.64.40.0/22,HK,no-resolve
+IP-CIDR,57.144.0.0/14,HK,no-resolve
+IP-CIDR,66.220.144.0/20,HK,no-resolve
+IP-CIDR,69.63.176.0/20,HK,no-resolve
+IP-CIDR,69.171.224.0/19,HK,no-resolve
+IP-CIDR,102.132.96.0/21,HK,no-resolve
+IP-CIDR,103.4.96.0/22,HK,no-resolve
+IP-CIDR,129.134.0.0/17,HK,no-resolve
+IP-CIDR,157.240.0.0/17,HK,no-resolve
+IP-CIDR,157.240.192.0/18,HK,no-resolve
+IP-CIDR,163.70.128.0/17,HK,no-resolve
+IP-CIDR,173.252.64.0/18,HK,no-resolve
+IP-CIDR,173.252.96.0/19,HK,no-resolve
+IP-CIDR,179.60.192.0/22,HK,no-resolve
+IP-CIDR,204.15.20.0/22,HK,no-resolve
+IP-CIDR,74.119.76.0/22,HK,no-resolve
+IP-CIDR,185.89.216.0/23,HK,no-resolve
+IP-CIDR,185.89.218.0/23,HK,no-resolve
+IP-CIDR6,2a03:2880::/32,HK,no-resolve
+IP-CIDR6,2620:0:1c00::/40,HK,no-resolve

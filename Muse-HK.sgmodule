@@ -1,12 +1,12 @@
 #!name=Muse 全家桶 HK
-#!desc=Meta 全家桶规则集（Shadowrocket HK 版）：Facebook、Instagram、Messenger、WhatsApp、Threads、Meta AI、Muse 等流量固定走名为 HK 的策略组，不受当前选中节点影响。模块自带 HK 策略组：按节点名正则（🇭🇰/香港/HK/Hong Kong/HKG）自动从订阅里挑香港节点并测速选优，无需预先建分组；若你的香港节点命名不含这些关键词，HK 组会为空，请改用 Muse.sgmodule（走当前节点）。纯规则模块，无脚本、无 MITM，无需装证书。使用时全局路由需选「配置」，且不要与 Muse 全家桶（PROXY 版）同时启用。
+#!desc=Meta 全家桶规则集（Shadowrocket HK 版）：Facebook、Instagram、Messenger、WhatsApp、Threads、Meta AI、Muse 等流量固定走名为 HK 的策略组，不受当前选中节点影响。模块自带 HK 策略组：按节点名正则（🇭🇰/香港/HK/Hong Kong/HKG）自动从订阅里挑香港节点，固定用第一个、挂了才切下一个（出口 IP 稳定），无需预先建分组；若你的香港节点命名不含这些关键词，HK 组会为空，请改用 Muse.sgmodule（走当前节点）。纯规则模块，无脚本、无 MITM，无需装证书。使用时全局路由需选「配置」，且不要与 Muse 全家桶（PROXY 版）同时启用。
 #!author=Muse
 #!homepage=https://github.com/xxzhil/loon
 #!date=2026-12-18
 #!icon=https://sub.vyxh.top/meta-icon.png
 
 [Proxy Group]
-HK = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=100,timeout=5,select=0,policy-regex-filter=(🇭🇰|香港|HK|Hong Kong|HKG)
+HK = fallback,url=http://www.gstatic.com/generate_204,interval=600,timeout=5,select=0,policy-regex-filter=(🇭🇰|香港|HK|Hong Kong|HKG)
 
 [Rule]
 # 规则共 133 条（域名规则 110 条 + IP 段 23 条）：原 Muse.plugin 126 条一一对应，另经 2026-12-18 核查补入 7 条 Muse / Meta AI 相关域名（见第六、十节注释）。

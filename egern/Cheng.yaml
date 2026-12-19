@@ -232,6 +232,7 @@ policy_groups:
     - Manual
     - DIRECT
     flatten: false
+    icon: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/egern/icons/cheng-personal.png
     hidden: false
 - select:
     name: HongKongManual

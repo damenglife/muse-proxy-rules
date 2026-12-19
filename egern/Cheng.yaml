@@ -3,6 +3,7 @@
 # 不要开启从本文件 URL 自动更新, 否则会覆盖本地填好的订阅链接
 # 个人域名已合并为一条 or 规则 Cheng Personal, 出口由同名策略组控制(默认 Singapore, 可在 App 里切 Global 等)
 # HongKong 组为 fallback: HongKongManual(手动钉选, 导入后先选一个香港节点) -> HongKongSmart(smart 自动选优)
+# 地区组 filter 不用 \b(实测 Egern 里英文代码匹配不到), 改显式边界+补全城市名, 台湾组去掉 🇨🇳 防大陆节点混入
 # 美/新/日/台地区组为 smart; 微信 CDN 绕隧道; 视频流媒体去广告模块默认禁用(微信发图慢嫌疑待实测)
 # DNS 沿用 LUCY: 国外域名也走国内加密 DNS; Final/Microsoft/Emby 直连优先为个人取舍
 ipv6: false
@@ -237,7 +238,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+    filter: (?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: false
 - smart:
@@ -245,7 +246,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+    filter: (?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     hidden: false
 - fallback:
@@ -261,7 +262,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b)
+    filter: (?i)🇺🇸|美国|洛杉矶|纽约|圣何塞|硅谷|西雅图|芝加哥|达拉斯|迈阿密|休斯顿|亚特兰大|波特兰|丹佛|凤凰城|底特律|盐湖城|拉斯维加斯|华盛顿|波士顿|费城|United States|America|(^|[^A-Za-z])(US|USA)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     hidden: false
 - smart:
@@ -269,7 +270,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)
+    filter: (?i)🇸🇬|新加坡|狮城|Singapore|(^|[^A-Za-z])(SG|SGP)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
     hidden: false
 - smart:
@@ -277,7 +278,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇯🇵|日本|东京|(\b(JP|Japan)\b)
+    filter: (?i)🇯🇵|日本|东京|大阪|Japan|(^|[^A-Za-z])(JP|JPN)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     hidden: false
 - smart:
@@ -285,7 +286,7 @@ policy_groups:
     policies:
     - Manual
     flatten: true
-    filter: (?i)🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)
+    filter: (?i)🇹🇼|台湾|台北|Taiwan|Taipei|(^|[^A-Za-z])(TW|TWN)([^A-Za-z]|$)
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
 rules:
 - or:

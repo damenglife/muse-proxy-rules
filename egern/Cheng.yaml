@@ -4,7 +4,7 @@
 # 个人域名已合并为一条 or 规则 Cheng Personal, 出口由同名策略组控制(默认 Singapore, 可在 App 里切 Global 等)
 # HongKong 组为 fallback: HongKongManual(手动钉选, 导入后先选一个香港节点) -> HongKongSmart(smart 自动选优)
 # 地区组 filter 不用 \b(实测 Egern 里英文代码匹配不到), 改显式边界+补全城市名, 台湾组去掉 🇨🇳 防大陆节点混入
-# 美/新/日/台地区组为 smart; 微信 CDN 绕隧道; 视频流媒体去广告模块默认禁用(微信发图慢嫌疑待实测)
+# 美/新/日/台地区组为 smart; 微信 CDN 绕隧道; 视频流媒体去广告模块已启用(上游 2026-12-19 更新已删 *.qq.com MITM, 实测不影响微信发图)
 # DNS 沿用 LUCY: 国外域名也走国内加密 DNS; Final/Microsoft/Emby 直连优先为个人取舍
 ipv6: false
 http_port: 6152
@@ -232,7 +232,6 @@ policy_groups:
     - Manual
     - DIRECT
     flatten: false
-    icon: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/egern/icons/cheng-personal.png
     hidden: false
 - select:
     name: HongKongManual
@@ -419,7 +418,7 @@ modules:
   enabled: true
 - name: 视频流媒体去广告
   url: https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Egern/Module/VideoAdBlock.yaml
-  enabled: false
+  enabled: true
 - name: App开屏广告跳过
   url: https://yfamilys.com/module/adultraplus.sgmodule
   enabled: true

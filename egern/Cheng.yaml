@@ -1,0 +1,470 @@
+# Cheng Personal Egern 配置 - 基于 Repcz/LUCY (https://github.com/Repcz/Tool/blob/X/Egern/Egern.yaml)
+# 模板文件: 订阅链接为占位符, 导入后在 Manual 组填自己的订阅; mitm CA 未包含, 导入后在 Egern 里确认 MITM 证书
+# 不要开启从本文件 URL 自动更新, 否则会覆盖本地填好的订阅链接
+# 个人域名已合并为一条 or 规则 Cheng Personal, 出口由同名策略组控制(默认 Singapore, 可在 App 里切 Global 等)
+# HongKong 组为 fallback: HongKongManual(手动钉选, 导入后先选一个香港节点) -> HongKongSmart(smart 自动选优)
+# 美/新/日/台地区组为 smart; 微信 CDN 绕隧道; 视频流媒体去广告模块默认禁用(微信发图慢嫌疑待实测)
+# DNS 沿用 LUCY: 国外域名也走国内加密 DNS; Final/Microsoft/Emby 直连优先为个人取舍
+ipv6: false
+http_port: 6152
+socks_port: 6153
+vif_only: true
+close_connections_on_policy_change: false
+bypass_tunnel_proxy:
+- '*.qpic.cn'
+- '*.gtimg.cn'
+- '*.gtimg.com'
+- '*.qlogo.cn'
+- '*.tc.qq.com'
+- '*.wx.qq.com'
+- '*.weixin.qq.com'
+- '*.wechat.com'
+- '*.weixin.com'
+- '*.video.qq.com'
+hijack_dns:
+- '*:53'
+geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb
+asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+proxy_latency_test_url: http://1.1.1.1/generate_204
+direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
+dns:
+  bootstrap:
+  - system
+  upstreams:
+    Domestic-DNS:
+    - 223.5.5.5
+    - 119.29.29.29
+    Domestic-Encrypted-DNS:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    Foreign-Encrypted-DNS:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  forward:
+  - proxy_rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Reject.yaml
+      value: REJECT
+      disabled: false
+  - proxy_rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/ChinaDomain.yaml
+      value: Domestic-DNS
+      disabled: false
+  - domain_wildcard:
+      match: '*'
+      value: Domestic-Encrypted-DNS
+      disabled: false
+  hosts:
+    dns.google:
+    - 8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844
+    cloudflare-dns.com:
+    - 104.16.249.249, 104.16.248.249, 2606:4700::6810:f8f9, 2606:4700::6810:f9f9
+    dns.alidns.com:
+    - 223.5.5.5, 223.6.6.6, 2400:3200:baba::1, 2400:3200::1
+    doh.pub:
+    - 1.12.12.12, 120.53.53.53
+    dot.pub:
+    - 1.12.12.12, 120.53.53.53
+  proxy_nameservers:
+  - 119.29.29.29
+  - 223.5.5.5
+real_ip_domains:
+- lancache.steamcontent.com
+- '*.msftconnecttest.com'
+- '*.msftncsi.com'
+- '*.srv.nintendo.net'
+- '*.stun.playstation.net'
+- xbox.*.microsoft.com
+- '*.xboxlive.com'
+- '*.logon.battlenet.com.cn'
+- '*.logon.battle.net'
+- stun.l.google.com
+- easy-login.10099.com.cn
+- '*-update.xoyocdn.com'
+- '*.prod.cloud.netflix.com'
+- appboot.netflix.com
+- '*-appboot.netflix.com'
+- '*.tailscale.net'
+- '*.push.apple.com'
+- '*.qpic.cn'
+- '*.gtimg.cn'
+- '*.gtimg.com'
+- '*.qlogo.cn'
+- '*.servicewechat.com'
+- '*.tenpay.com'
+proxies:
+- tailscale:
+    name: Tailscale
+    auth_key: null
+    interactive_login: true
+    derp_only: true
+    auto_add_magic_dns_rule: true
+    prefer_ipv6: false
+    accept_incoming: false
+    advertise_exit_node: false
+policy_groups:
+- external:
+    name: Manual
+    type: select
+    urls:
+    - https://your-subscription-1
+    - https://your-subscription-2
+    icon: https://github.com/Repcz/Repcz.github.io/raw/main/docs/egern/Photo/Egern.png
+    hidden: false
+    filter: ^((?!Remain|Expired|官网|如需|套餐|去除|剩余|已用|距离|Reset|重置|到期|流量).)+$
+    update_interval: 86400
+- select:
+    name: Global
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+- select:
+    name: Streaming
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+- select:
+    name: Microsoft
+    policies:
+    - DIRECT
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+    hidden: false
+- select:
+    name: Google
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+- select:
+    name: AI
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+- select:
+    name: Social
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+- select:
+    name: Telegram
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+- select:
+    name: Game
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+- select:
+    name: Emby
+    policies:
+    - DIRECT
+    flatten: true
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+    hidden: false
+- select:
+    name: Spotify
+    policies:
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+- select:
+    name: Final
+    policies:
+    - DIRECT
+    - Manual
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+    hidden: false
+- select:
+    name: Cheng Personal
+    policies:
+    - Singapore
+    - Global
+    - HongKong
+    - United States
+    - Japan
+    - Taiwan
+    - Manual
+    - DIRECT
+    flatten: false
+    hidden: false
+- select:
+    name: HongKongManual
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    hidden: false
+- smart:
+    name: HongKongSmart
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    hidden: false
+- fallback:
+    name: HongKong
+    policies:
+    - HongKongManual
+    - HongKongSmart
+    interval: 600
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    hidden: false
+- smart:
+    name: United States
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+    hidden: false
+- smart:
+    name: Singapore
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+    hidden: false
+- smart:
+    name: Japan
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇯🇵|日本|东京|(\b(JP|Japan)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+    hidden: false
+- smart:
+    name: Taiwan
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+rules:
+- or:
+    name: Cheng Personal
+    match:
+    - domain_suffix:
+        match: repcz.link
+    - domain_suffix:
+        match: cooltv.top
+    - domain_suffix:
+        match: nousresearch.com
+    - domain_suffix:
+        match: qinkan.net
+    - domain_suffix:
+        match: txt520.com
+    - domain_suffix:
+        match: 69shuba.com
+    - domain_suffix:
+        match: czbooks.net
+    - domain:
+        match: egern.pages.dev
+    - domain_suffix:
+        match: crosswall.org
+    policy: Cheng Personal
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Direct.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Reject.yaml
+    policy: REJECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AI.yaml
+    policy: AI
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Telegram.yaml
+    policy: Telegram
+- and:
+    name: Fuck Telegram
+    match:
+    - not:
+        match:
+          rule_set:
+            match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Telegram.yaml
+    - listen_port:
+        match: '6153'
+    policy: REJECT
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Twitter.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Facebook.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/TikTok.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Game.yaml
+    policy: Game
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Google.yaml
+    policy: Google
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Github.yaml
+    policy: Singapore
+    disabled: false
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Microsoft.yaml
+    policy: Microsoft
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Emby.yaml
+    policy: Emby
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Spotify.yaml
+    policy: Spotify
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Bahamut.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Netflix.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Disney.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/PrimeVideo.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/HBO.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Proxy.yaml
+    policy: Global
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AppleServers.yaml
+    policy: DIRECT
+- domain_suffix:
+    match: ts.net
+    policy: Tailscale
+- ip_cidr:
+    match: 100.64.0.0/10
+    policy: Tailscale
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+    policy: DIRECT
+- geoip:
+    match: CN
+    policy: DIRECT
+- default:
+    policy: Final
+mitm:
+  enabled: true
+modules:
+- url: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/Muse.plugin
+  compat_arguments:
+    PROXY: HongKong
+  enabled: true
+- name: Muse
+  url: https://raw.githubusercontent.com/xxzhil/loon/refs/heads/main/Muse.plugin
+  compat_arguments:
+    PROXY: HongKong
+  enabled: false
+- name: 综合电商去广告
+  url: https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Egern/Module/EcommerceAdBlock.yaml
+  enabled: true
+- name: 差旅出行去广告
+  url: https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Egern/Module/TravelAdBlock.yaml
+  enabled: true
+- name: 视频流媒体去广告
+  url: https://raw.githubusercontent.com/jnlaoshu/MySelf/main/Egern/Module/VideoAdBlock.yaml
+  enabled: false
+- name: App开屏广告跳过
+  url: https://yfamilys.com/module/adultraplus.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/广告平台拦截器.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/拦截HTTPDNS.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/高德地图去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/闲鱼去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/酷安去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/知乎去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/滴滴出行去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微博轻享版去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微信小程序去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微信公众号去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/小红书去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/什么值得买去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/IT之家去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Surge/module/XWebAds.module
+  enabled: true
+- url: https://raw.githubusercontent.com/Keywos/rule/main/script/wy/wy.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Module/Block/Advertising.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/githubdulong/Script/master/Surge/jd_price2.sgmodule
+  enabled: true
+- url: https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.surge.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/release/surge/module/bilibili.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/network-info-lite.sgmodule
+  enabled: false
+- url: https://raw.githubusercontent.com/001ProMax/Surge/main/Module/AD/Spotify.sgmodule
+  enabled: false
+- name: SubStore
+  url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
+  enabled: false

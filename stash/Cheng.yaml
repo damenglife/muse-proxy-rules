@@ -5,7 +5,7 @@
 # 导入前：把三个 proxy-providers 的占位链接换成 FlyBit / CrossWall / ByWave 的 Clash/Mihomo/Stash 格式订阅（占位链接不换会报 Provider content fetch failed）
 #         不用的机场整段删掉；不要开启从本文件 URL 自动更新，否则会覆盖填好的订阅链接
 # Muse 钉香港不在本文件里：另行启用同目录 Muse-HK.stoverride（覆写规则排在主配置规则之前）
-# Tailscale 不在本文件里：在 Stash 里登录尾网、开 accept-inbound 后，再让墨墨用 MCP 核对 ts.net / 100.64.0.0/10 路由
+# Tailscale 不在本文件里：另行启用同目录 Tailscale.stoverride（自动路由 MagicDNS/Peer、accept-inbound 已开），再交互登录尾网
 # 本文件不含 mtproto / allow-lan / external-controller，避免照抄公开模板的固定 secret 与局域网暴露
 
 mode: rule

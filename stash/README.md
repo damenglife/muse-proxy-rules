@@ -8,10 +8,11 @@
 |---|---|
 | `Cheng.yaml` | 主配置模板：三机场 proxy-providers、地区 select + 隐藏 url-test（容差 300ms，含韩国与 Others 兜底组）、Microsoft/Emby/Final 直连优先、GitHub 走新加坡、微信 CDN 直连 |
 | `Muse-HK.stoverride` | Muse 全家桶覆写：133 条规则（引用仓库根目录 `Muse.list`）走自带 `Muse-HK` 香港组 |
+| `Cheng-订阅.stoverride` | 订阅链接覆写（带参数表单）：在 App 里填三个机场订阅，链接只存本机；配合 URL 导入的 Cheng.yaml 使用，免下载改文件 |
 
 ## 导入顺序
 
-1. 导入 `Cheng.yaml`，把三个占位订阅链接（`your-flybit-subscription` 等）换成自己的 Clash/Mihomo/Stash 格式订阅；不用的机场整段删掉。不要开启从本文件 URL 自动更新，否则会覆盖填好的订阅链接。
+1. 导入 `Cheng.yaml`（可直接用 URL 导入：`https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/stash/Cheng.yaml`），再安装 `Cheng-订阅.stoverride` 覆写，在参数表单里填三个机场的真实订阅链接并启用；链接只保存在本机。也可以下载 Cheng.yaml 把占位链接改成本地文件导入，二选一。
 2. 在「覆写」里从 URL 下载并启用 Muse-HK 覆写：
    `https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/stash/Muse-HK.stoverride`
 3. 进 `Muse-HK` 组确认里面有香港节点，手动选一个钉住（默认停在组内 `Muse-HK-Auto` 自动组）。组筛空会被 Stash 当 DIRECT 直连，务必确认非空。

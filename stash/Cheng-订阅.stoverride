@@ -1,0 +1,32 @@
+name: Cheng 订阅链接
+desc: 给 Cheng.yaml 主配置填三个机场的真实订阅链接。安装后在参数里粘贴 FlyBit / CrossWall / ByWave 的 Clash/Mihomo/Stash 格式订阅，链接只保存在本机，不随覆写分享或更新外泄。不用的机场可填任意占位链接，或在主配置里删掉对应 provider。
+category: 个人配置
+
+arguments-version: 1
+arguments:
+  flybit_url:
+    type: input
+    title: FlyBit 订阅链接
+    description: 粘贴 FlyBit 的 Clash/Mihomo/Stash 格式订阅链接
+    required: true
+    max-length: 4096
+  crosswall_url:
+    type: input
+    title: CrossWall 订阅链接
+    description: 粘贴 CrossWall 的 Clash/Mihomo/Stash 格式订阅链接
+    required: true
+    max-length: 4096
+  bywave_url:
+    type: input
+    title: ByWave 订阅链接
+    description: 粘贴 ByWave 新面板的 Clash/Mihomo/Stash 格式订阅链接
+    required: true
+    max-length: 4096
+
+proxy-providers:
+  FlyBit:
+    url: '${args.flybit_url}'
+  CrossWall:
+    url: '${args.crosswall_url}'
+  ByWave:
+    url: '${args.bywave_url}'

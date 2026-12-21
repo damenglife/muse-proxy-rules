@@ -15,6 +15,7 @@ Meta 全家桶分流规则：Facebook、Instagram、Messenger、WhatsApp、Threa
 | `Muse-HK.sgmodule` | Shadowrocket | 固定走模块自带的 `HK` 策略组（按节点名正则自动挑香港节点，url-test 测速选优但容差 300ms 不轻易切换（兼顾速度与出口稳定），无需预先建分组）；切其他节点不影响 Meta 流量。不要与 PROXY 版同时启用 |
 | `Muse.plugin` | Loon / Egern | 安装后在插件页把 `PROXY` 选为自己的策略组 |
 | `Muse.list` | Shadowrocket 等支持 RULE-SET 的客户端 | 引用时自己指定策略，可填策略组名 |
+| `stash/Muse-HK.stoverride` | Stash | 固定走覆写自带的 `Muse-HK` 香港组（手动钉选，组内含自动组可选）；配合 `stash/Cheng.yaml` 主配置模板使用，见 `stash/README.md` |
 
 ## 一键导入
 

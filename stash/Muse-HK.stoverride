@@ -1,0 +1,33 @@
+name: Muse 全家桶（香港钉选）
+desc: Meta 全家桶 133 条规则走 Muse-HK 香港组。导入后在 Muse-HK 里手动选一个香港节点钉住，出口 IP 最稳；不想手动可选组内 Muse-HK-Auto（url-test + 300ms 容差）。不要改成 Stash 5.1 的 smart 组——smart 按连接选路、出口 IP 会变。纯规则覆写，无脚本、无 MITM。规则集与同仓库 Muse.plugin / Muse.sgmodule / Muse.list 一致，每周查漏同步更新。
+
+proxy-groups:
+  - name: Muse-HK
+    type: select
+    proxies:
+      - Muse-HK-Auto
+    include-all: true
+    filter: '(?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+  - name: Muse-HK-Auto
+    type: url-test
+    hidden: true
+    include-all: true
+    filter: '(?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+rule-providers:
+  muse-meta:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/Muse.list
+    path: ./ruleset/muse-meta.list
+    interval: 86400
+
+rules:
+  - RULE-SET,muse-meta,Muse-HK

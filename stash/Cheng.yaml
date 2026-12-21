@@ -1,0 +1,310 @@
+# Cheng Personal Stash 配置（草稿，未真机实测，未推送）
+# 骨架参考 Repcz Stash.yaml（2026-11-29，Stash >= 5.0），分组/取舍镜像 egern/Cheng.yaml
+# 博采众长：Coldvvater 的地区 select+隐藏自动组、微信直连；Lanlan13-14 的多机场+信息节点排除；
+#             dahaha-365 的 @cn 分流思路（此处用 Repcz 规则集实现）；Infatuation-Fei 的 fake-ip 明确名单
+# 导入前：把三个 proxy-providers 的占位链接换成 FlyBit / CrossWall / ByWave 的 Clash/Mihomo/Stash 格式订阅
+#         不用的机场整段删掉；不要开启从本文件 URL 自动更新，否则会覆盖填好的订阅链接
+# Muse 钉香港不在本文件里：另行启用同目录 Muse-HK.stoverride（覆写规则排在主配置规则之前）
+# Tailscale 不在本文件里：在 Stash 里登录尾网、开 accept-inbound 后，再让墨墨用 MCP 核对 ts.net / 100.64.0.0/10 路由
+# 本文件不含 mtproto / allow-lan / external-controller，避免照抄公开模板的固定 secret 与局域网暴露
+
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  # 不抄 Repcz/Coldvvater 的 fake-ip-filter: '*'，改明确名单（镜像 Egern real_ip_domains + 微信 CDN）
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.stun.*.*'
+    - '+.stun.*.*.*'
+    - '*.n.n.srv.nintendo.net'
+    - '+.stun.playstation.net'
+    - 'xbox.*.*.microsoft.com'
+    - '*.*.xboxlive.com'
+    - '*.msftncsi.com'
+    - '*.msftconnecttest.com'
+    - 'lancache.steamcontent.com'
+    - 'easy-login.10099.com.cn'
+    - '*.push.apple.com'
+    - '*.tailscale.net'
+    - '*.qpic.cn'
+    - '*.gtimg.cn'
+    - '*.gtimg.com'
+    - '*.qlogo.cn'
+    - '*.tc.qq.com'
+    - '*.wx.qq.com'
+    - '*.weixin.qq.com'
+    - '*.wechat.com'
+    - '*.weixin.com'
+    - '*.video.qq.com'
+    - '*.servicewechat.com'
+    - '*.tenpay.com'
+
+proxy-providers:
+  FlyBit:
+    type: http
+    url: https://your-flybit-subscription
+    interval: 86400
+    benchmark-url: http://1.1.1.1/generate_204
+    benchmark-timeout: 5
+  CrossWall:
+    type: http
+    url: https://your-crosswall-subscription
+    interval: 86400
+    benchmark-url: http://1.1.1.1/generate_204
+    benchmark-timeout: 5
+  ByWave:
+    type: http
+    url: https://your-bywave-subscription
+    interval: 86400
+    benchmark-url: http://1.1.1.1/generate_204
+    benchmark-timeout: 5
+
+proxy-groups:
+  - name: Manual
+    type: select
+    icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
+    use: [FlyBit, CrossWall, ByWave]
+    proxies: [HongKong, United States, Singapore, Japan, Taiwan, DIRECT]
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: Global
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Streaming
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  # 镜像 Egern 取舍：Microsoft / Emby / Final 直连优先（留 Manual 逃生口，默认仍是 DIRECT）
+  - name: Microsoft
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Google
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  # 注意：Muse 不走这里，靠 Muse-HK.stoverride 置顶；这里管 OpenAI/Gemini 等其他 AI
+  - name: AI
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Social
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Telegram
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Game
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, DIRECT]
+
+  - name: Emby
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Spotify
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Final
+    type: select
+    icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/friestash.png
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+
+  - name: Cheng Personal
+    type: select
+    icon: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/egern/icons/cheng-personal.png
+    proxies: [Singapore, Global, HongKong, United States, Japan, Taiwan, Manual, DIRECT]
+
+  # 地区组：外层 select（可手动钉），内层隐藏 url-test（大容差防出口跳变）；不用 smart/load-balance 钉地区
+  # filter 不用 \b，英文代码用显式字母边界；美国补纽约等城市（ByWave 纽约家宽教训）；台湾不含 🇨🇳
+  - name: HongKong
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    proxies: [HongKong-Auto]
+    include-all-providers: true
+    filter: '(?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: HongKong-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  - name: United States
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+    proxies: [UnitedStates-Auto]
+    include-all-providers: true
+    filter: '(?i)🇺🇸|美国|洛杉矶|纽约|圣何塞|硅谷|西雅图|芝加哥|达拉斯|迈阿密|休斯顿|亚特兰大|波特兰|丹佛|凤凰城|底特律|盐湖城|拉斯维加斯|华盛顿|波士顿|费城|United States|America|(^|[^A-Za-z])(US|USA)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: UnitedStates-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇺🇸|美国|洛杉矶|纽约|圣何塞|硅谷|西雅图|芝加哥|达拉斯|迈阿密|休斯顿|亚特兰大|波特兰|丹佛|凤凰城|底特律|盐湖城|拉斯维加斯|华盛顿|波士顿|费城|United States|America|(^|[^A-Za-z])(US|USA)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  - name: Singapore
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+    proxies: [Singapore-Auto]
+    include-all-providers: true
+    filter: '(?i)🇸🇬|新加坡|狮城|Singapore|(^|[^A-Za-z])(SG|SGP)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: Singapore-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇸🇬|新加坡|狮城|Singapore|(^|[^A-Za-z])(SG|SGP)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  - name: Japan
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+    proxies: [Japan-Auto]
+    include-all-providers: true
+    filter: '(?i)🇯🇵|日本|东京|大阪|Japan|(^|[^A-Za-z])(JP|JPN)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: Japan-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇯🇵|日本|东京|大阪|Japan|(^|[^A-Za-z])(JP|JPN)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  - name: Taiwan
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+    proxies: [Taiwan-Auto]
+    include-all-providers: true
+    filter: '(?i)🇹🇼|台湾|台北|Taiwan|Taipei|(^|[^A-Za-z])(TW|TWN)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: Taiwan-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇹🇼|台湾|台北|Taiwan|Taipei|(^|[^A-Za-z])(TW|TWN)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+rule-providers:
+  Direct: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Direct.list}
+  Lan: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Lan.list}
+  Reject: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Reject.list}
+  AppleServers: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AppleServers.list}
+  Microsoft: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Microsoft.list}
+  Github: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Github.list}
+  Google: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Google.list}
+  Telegram: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Telegram.list}
+  Twitter: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Twitter.list}
+  Facebook: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Facebook.list}
+  Steam: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Steam.list}
+  Epic: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Epic.list}
+  AI: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/AI.list}
+  Emby: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Emby.list}
+  Spotify: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Spotify.list}
+  Bahamut: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Bahamut.list}
+  Netflix: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Netflix.list}
+  Disney: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Disney.list}
+  PrimeVideo: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/PrimeVideo.list}
+  HBO: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/HBO.list}
+  TikTok: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/TikTok.list}
+  Proxy: {behavior: classical, format: text, interval: 86400, url: https://github.com/Repcz/Tool/raw/X/Stash/Rules/Proxy.list}
+
+rules:
+  # Cheng Personal（镜像 Egern，默认 Singapore）
+  - DOMAIN-SUFFIX,repcz.link,Cheng Personal
+  - DOMAIN-SUFFIX,cooltv.top,Cheng Personal
+  - DOMAIN-SUFFIX,nousresearch.com,Cheng Personal
+  - DOMAIN-SUFFIX,qinkan.net,Cheng Personal
+  - DOMAIN-SUFFIX,txt520.com,Cheng Personal
+  - DOMAIN-SUFFIX,69shuba.com,Cheng Personal
+  - DOMAIN-SUFFIX,czbooks.net,Cheng Personal
+  - DOMAIN,egern.pages.dev,Cheng Personal
+  - DOMAIN-SUFFIX,crosswall.org,Cheng Personal
+  # 微信 CDN 直连（镜像 Egern bypass_tunnel_proxy；Stash 无等价绕隧道时先靠 DIRECT + fake-ip-filter）
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,qlogo.cn,DIRECT
+  - DOMAIN-SUFFIX,tc.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wx.qq.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.com,DIRECT
+  - DOMAIN-SUFFIX,video.qq.com,DIRECT
+  - DOMAIN-SUFFIX,servicewechat.com,DIRECT
+  - DOMAIN-SUFFIX,tenpay.com,DIRECT
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,Reject,REJECT
+  - RULE-SET,AI,AI
+  - RULE-SET,Telegram,Telegram
+  - RULE-SET,Twitter,Social
+  - RULE-SET,Facebook,Social
+  - RULE-SET,TikTok,Social
+  - RULE-SET,Steam,Game
+  - RULE-SET,Epic,Game
+  - RULE-SET,Google,Google
+  - RULE-SET,Github,Singapore
+  - RULE-SET,Microsoft,Microsoft
+  - RULE-SET,Emby,Emby
+  - RULE-SET,Spotify,Spotify
+  - RULE-SET,Bahamut,Streaming
+  - RULE-SET,Netflix,Streaming
+  - RULE-SET,Disney,Streaming
+  - RULE-SET,PrimeVideo,Streaming
+  - RULE-SET,HBO,Streaming
+  - RULE-SET,Proxy,Global
+  # 镜像 Egern：AppleServers 直连（Repcz 原版走 HongKong，此处按你的取舍改回）
+  - RULE-SET,AppleServers,DIRECT
+  - RULE-SET,Lan,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,Final

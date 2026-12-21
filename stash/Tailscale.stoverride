@@ -1,5 +1,5 @@
 name: Tailscale 尾网节点
-desc: 把手机作为 Tailscale 节点加入尾网：自动路由 MagicDNS 后缀与各 Peer 地址（优先于主配置规则，无需手写 ts.net / 100.64.0.0/10 规则），并开启 accept-inbound，让尾网内设备（如 NUC 上的墨墨）能经手机的尾网 IP 访问本机服务（如 Stash MCP）。不填 auth-key，安装启用后在代理列表打开 Tailscale 节点菜单、进入 Tailscale 页面交互登录；登录身份保存在本机。
+desc: 把手机作为 Tailscale 节点加入尾网，并开启 accept-inbound，让尾网内设备（如 NUC 上的墨墨）能经手机的尾网 IP 访问本机服务（如 Stash MCP）。不填 auth-key，安装启用后在代理列表打开 Tailscale 节点菜单、进入 Tailscale 页面交互登录；登录身份保存在本机。附带显式规则把 ts.net 与尾网地址段钉到本节点：官方说自动路由优先于主配置规则，但 2026-12-21 真机实测 MagicDNS 域名走了 DIRECT（主配置 Lan 规则集含 100.64.0.0/10 直连、Final 也直连优先），故不只靠自动路由，覆写规则前插到主配置规则之前兜底。
 category: 个人配置
 
 proxies:
@@ -8,3 +8,11 @@ proxies:
     hostname: iphone-stash
     accept-inbound: true
     benchmark-disabled: true
+
+# 显式钉路由（覆写数组默认前插，先于主配置 rules 匹配，压过 Lan 的 100.64.0.0/10 DIRECT 与 Final 直连）
+# 注意：100.64.0.0/10 是 CGNAT 共享地址段，整段交给尾网后，非 Peer 的该段地址也会走尾网而非直连；
+# 若将来某个该段地址需要直连，把它单独写一条更靠前的 DIRECT 规则即可。
+rules:
+  - DOMAIN-SUFFIX,ts.net,Tailscale
+  - IP-CIDR,100.64.0.0/10,Tailscale,no-resolve
+  - IP-CIDR6,fd7a:115c:a1e0::/48,Tailscale,no-resolve

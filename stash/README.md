@@ -8,7 +8,7 @@
 |---|---|
 | `Cheng.yaml` | 主配置模板：三机场 proxy-providers、地区 select + 隐藏 url-test（容差 300ms，含韩国与 Others 兜底组）、Microsoft/Emby/Final 直连优先、GitHub 走新加坡、微信 CDN 直连 |
 | `Muse-HK.stoverride` | Muse 全家桶覆写：133 条规则（引用仓库根目录 `Muse.list`）走自带 `Muse-HK` 香港组 |
-| `Tailscale.stoverride` | 尾网节点覆写：type: tailscale、accept-inbound 开、自动路由 MagicDNS/Peer，交互登录不填 auth-key |
+| `Tailscale.stoverride` | 尾网节点覆写：type: tailscale、accept-inbound 开、显式 ts.net / 100.64.0.0/10 规则钉尾网（自动路由真机实测没压过 Lan/Final 直连），交互登录不填 auth-key |
 | `Cheng-订阅.stoverride` | 订阅链接覆写（带参数表单）：在 App 里填三个机场订阅，链接只存本机；配合 URL 导入的 Cheng.yaml 使用，免下载改文件 |
 
 ## 导入顺序

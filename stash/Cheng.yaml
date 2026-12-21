@@ -2,7 +2,7 @@
 # 骨架参考 Repcz Stash.yaml（2026-11-29，Stash >= 5.0），分组/取舍镜像 egern/Cheng.yaml
 # 博采众长：Coldvvater 的地区 select+隐藏自动组、微信直连；Lanlan13-14 的多机场+信息节点排除；
 #             dahaha-365 的 @cn 分流思路（此处用 Repcz 规则集实现）；Infatuation-Fei 的 fake-ip 明确名单
-# 导入前：把三个 proxy-providers 的占位链接换成 FlyBit / CrossWall / ByWave 的 Clash/Mihomo/Stash 格式订阅
+# 导入前：把三个 proxy-providers 的占位链接换成 FlyBit / CrossWall / ByWave 的 Clash/Mihomo/Stash 格式订阅（占位链接不换会报 Provider content fetch failed）
 #         不用的机场整段删掉；不要开启从本文件 URL 自动更新，否则会覆盖填好的订阅链接
 # Muse 钉香港不在本文件里：另行启用同目录 Muse-HK.stoverride（覆写规则排在主配置规则之前）
 # Tailscale 不在本文件里：在 Stash 里登录尾网、开 accept-inbound 后，再让墨墨用 MCP 核对 ts.net / 100.64.0.0/10 路由
@@ -55,88 +55,94 @@ proxy-providers:
     interval: 86400
     benchmark-url: http://1.1.1.1/generate_204
     benchmark-timeout: 5
+    headers:
+      User-Agent: Stash
   CrossWall:
     type: http
     url: https://your-crosswall-subscription
     interval: 86400
     benchmark-url: http://1.1.1.1/generate_204
     benchmark-timeout: 5
+    headers:
+      User-Agent: Stash
   ByWave:
     type: http
     url: https://your-bywave-subscription
     interval: 86400
     benchmark-url: http://1.1.1.1/generate_204
     benchmark-timeout: 5
+    headers:
+      User-Agent: Stash
 
 proxy-groups:
   - name: Manual
     type: select
     icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
     use: [FlyBit, CrossWall, ByWave]
-    proxies: [HongKong, United States, Singapore, Japan, Taiwan, DIRECT]
+    proxies: [HongKong, United States, Singapore, Japan, Taiwan, Korea, Others, DIRECT]
     exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
 
   - name: Global
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Streaming
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   # 镜像 Egern 取舍：Microsoft / Emby / Final 直连优先（留 Manual 逃生口，默认仍是 DIRECT）
   - name: Microsoft
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
-    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Google
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   # 注意：Muse 不走这里，靠 Muse-HK.stoverride 置顶；这里管 OpenAI/Gemini 等其他 AI
   - name: AI
     type: select
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Social
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Telegram
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Game
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, DIRECT]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others, DIRECT]
 
   - name: Emby
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
-    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Spotify
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
-    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Final
     type: select
     icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/friestash.png
-    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan]
+    proxies: [DIRECT, Manual, HongKong, United States, Singapore, Japan, Taiwan, Korea, Others]
 
   - name: Cheng Personal
     type: select
     icon: https://raw.githubusercontent.com/damenglife/muse-proxy-rules/main/egern/icons/cheng-personal.png
-    proxies: [Singapore, Global, HongKong, United States, Japan, Taiwan, Manual, DIRECT]
+    proxies: [Singapore, Global, HongKong, United States, Japan, Taiwan, Korea, Others, Manual, DIRECT]
 
   # 地区组：外层 select（可手动钉），内层隐藏 url-test（大容差防出口跳变）；不用 smart/load-balance 钉地区
   # filter 不用 \b，英文代码用显式字母边界；美国补纽约等城市（ByWave 纽约家宽教训）；台湾不含 🇨🇳
@@ -230,6 +236,43 @@ proxy-groups:
     include-all-providers: true
     filter: '(?i)🇹🇼|台湾|台北|Taiwan|Taipei|(^|[^A-Za-z])(TW|TWN)([^A-Za-z]|$)'
     exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  - name: Korea
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+    proxies: [Korea-Auto]
+    include-all-providers: true
+    filter: '(?i)🇰🇷|韩国|首尔|釜山|Korea|Seoul|(^|[^A-Za-z])(KR|KOR)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+
+  - name: Korea-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    filter: '(?i)🇰🇷|韩国|首尔|釜山|Korea|Seoul|(^|[^A-Za-z])(KR|KOR)([^A-Za-z]|$)'
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
+    url: http://1.1.1.1/generate_204
+    interval: 600
+    tolerance: 300
+    lazy: true
+
+  # Others：没被上面地区组收走的节点（俄罗斯、菲律宾、欧洲等）都落这里
+  - name: Others
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Nations.png
+    proxies: [Others-Auto]
+    include-all-providers: true
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇨🇳|香港|台湾|台北|新加坡|狮城|日本|东京|大阪|韩国|首尔|釜山|美国|洛杉矶|纽约|圣何塞|硅谷|西雅图|芝加哥|达拉斯|迈阿密|休斯顿|亚特兰大|波特兰|丹佛|凤凰城|底特律|盐湖城|拉斯维加斯|华盛顿|波士顿|费城|中国大陆|上海|北京|广州|深圳|HongKong|Hong Kong|Taiwan|Taipei|Singapore|Japan|Korea|Seoul|United States|America|(^|[^A-Za-z])(HK|HKG|TW|TWN|SG|SGP|JP|JPN|KR|KOR|US|USA)([^A-Za-z]|$))'
+
+  - name: Others-Auto
+    type: url-test
+    hidden: true
+    include-all-providers: true
+    exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇨🇳|香港|台湾|台北|新加坡|狮城|日本|东京|大阪|韩国|首尔|釜山|美国|洛杉矶|纽约|圣何塞|硅谷|西雅图|芝加哥|达拉斯|迈阿密|休斯顿|亚特兰大|波特兰|丹佛|凤凰城|底特律|盐湖城|拉斯维加斯|华盛顿|波士顿|费城|中国大陆|上海|北京|广州|深圳|HongKong|Hong Kong|Taiwan|Taipei|Singapore|Japan|Korea|Seoul|United States|America|(^|[^A-Za-z])(HK|HKG|TW|TWN|SG|SGP|JP|JPN|KR|KOR|US|USA)([^A-Za-z]|$))'
     url: http://1.1.1.1/generate_204
     interval: 600
     tolerance: 300

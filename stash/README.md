@@ -6,7 +6,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `Cheng.yaml` | 主配置模板：三机场 proxy-providers、地区 select + 隐藏 url-test（容差 300ms）、Microsoft/Emby/Final 直连优先、GitHub 走新加坡、微信 CDN 直连 |
+| `Cheng.yaml` | 主配置模板：三机场 proxy-providers、地区 select + 隐藏 url-test（容差 300ms，含韩国与 Others 兜底组）、Microsoft/Emby/Final 直连优先、GitHub 走新加坡、微信 CDN 直连 |
 | `Muse-HK.stoverride` | Muse 全家桶覆写：133 条规则（引用仓库根目录 `Muse.list`）走自带 `Muse-HK` 香港组 |
 
 ## 导入顺序

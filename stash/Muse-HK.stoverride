@@ -15,7 +15,7 @@ proxy-groups:
     include-all: true
     filter: '(?i)🇭🇰|香港|HongKong|Hong Kong|(^|[^A-Za-z])(HK|HKG)([^A-Za-z]|$)'
     exclude-filter: '(?i)(剩余|已用|总共|到期|过期|官网|网址|套餐|续费|重置|订阅|更新|群组|频道|通知|客服|提示|返利|发布页|试用|限速|流量|expire|traffic|remain)'
-    url: http://1.1.1.1/generate_204
+    url: http://www.gstatic.com/generate_204
     interval: 600
     tolerance: 300
     lazy: true
